@@ -1,4 +1,4 @@
-# Steem.NET
+# Hive.NET
 
 .NET library to interact with the Hive Blockchain and Wallet
 
