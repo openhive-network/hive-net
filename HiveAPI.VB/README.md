@@ -2,20 +2,31 @@
 
 Microsoft VB.NET classes to interact with the Hive blockchain or wallet
 
-###Using Microsoft Visual Studio VB.NET classes
-Create a VB.NET project and add following classes :
+### Option 1 - Using Microsoft Visual Studio VB.NET classes
+
+Create a VB.NET project and add following classes : 
+ 
 ```
+Cbase58.vb
 CHiveAPI.vb
 CHived.vb
 CHiveWallet.vb
+COperations.vb
+CSerializer.vb
 ```
 
-If you don't have Json.NET from Newtonsoft installed, add the provided Newtonsoft.Json.dll to you project references
+Add the provided `Newtonsoft.Json.dll` and `Cryptography.ECDSA.dll` to you project references
 
-That's it ! You're nowready to interact with any Hive node, either local or remote 
+### Option 2 Using Microsoft Visual Studio VB.NET project
+
+Create a new VB.NET solution and add the existing `HiveAPI.VB.vbproj` PROJECT
+
+
+That's it ! You're now ready to interact with any Hive node, either local or remote 
 
 ## Remark
-The **CHived** class exposes hived API to retrieve blockchain information
+
+The **CHived** class exposes the hived API to retrieve blockchain information and broadcast transactions
 
 The **CHiveWallet** class exposes cli_wallet API to interact with cli_wallet
 

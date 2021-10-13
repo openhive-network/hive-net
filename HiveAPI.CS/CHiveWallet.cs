@@ -780,9 +780,9 @@ namespace HiveAPI.CS
 			return call_api(MethodBase.GetCurrentMethod().Name, arrParams);
 		}
 
-		// Transfers into savings happen immediately, transfers from savings take 72 hours
+		// Transfers into savings happen immediately
 		//
-		public JObject transfer_to_savings(string from, string to, string amount, string memo, bool broadcast = false)
+		public JObject transfer_to_savings(string from, string to, string amount, string memo, bool broadcast = true)
 		{
 			ArrayList arrParams = new ArrayList();
 			arrParams.Add(from);
@@ -793,9 +793,10 @@ namespace HiveAPI.CS
 		}
 
 
-		// @param request_id - an unique ID assigned by from account, the id is used to cancel the operation and can be reused after the transfer completes
+		// Transfers transfers from savings take 72 hours
+		// request_id - an unique ID assigned by from account, the id is used to cancel the operation and can be reused after the transfer completes
 		//
-		public JObject transfer_from_savings(string from, UInt32 request_id, string to, string amount, string memo, bool broadcast = false)
+		public JObject transfer_from_savings(string from, UInt32 request_id, string to, string amount, string memo, bool broadcast = true)
 		{
 			ArrayList arrParams = new ArrayList();
 			arrParams.Add(from);
@@ -806,10 +807,10 @@ namespace HiveAPI.CS
 			return call_api(MethodBase.GetCurrentMethod().Name, arrParams);
 		}
 
-		// @param request_id the id used in transfer_from_savings
 		// @param from the account that initiated the transfer
+		// @param request_id the id used in transfer_from_savings
 		//
-		public JObject cancel_transfer_from_savings(string from, UInt32 request_id, bool broadcast = false)
+		public JObject cancel_transfer_from_savings(string from, UInt32 request_id, bool broadcast = true)
 		{
 			ArrayList arrParams = new ArrayList();
 			arrParams.Add(from);

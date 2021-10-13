@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.539
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HiveAPI.CS", "HiveAPI.CS\HiveAPI.CS.csproj", "{C82569F4-2B3F-4697-8CB4-E79B88232330}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "HiveAPI.VB", "HiveAPI.VB\HiveAPI.VB.vbproj", "{1C0D0064-B988-4041-866B-5BB840714C63}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C82569F4-2B3F-4697-8CB4-E79B88232330}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C82569F4-2B3F-4697-8CB4-E79B88232330}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C82569F4-2B3F-4697-8CB4-E79B88232330}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C82569F4-2B3F-4697-8CB4-E79B88232330}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C0D0064-B988-4041-866B-5BB840714C63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C0D0064-B988-4041-866B-5BB840714C63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C0D0064-B988-4041-866B-5BB840714C63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C0D0064-B988-4041-866B-5BB840714C63}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {212A3330-D2F8-4C43-8A0B-AFD7C481DCD0}
+	EndGlobalSection
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 3
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = HiveAPI.CS\\HiveAPI.CS.csproj
+		SccLocalPath1 = .
+		SccProjectFilePathRelativizedFromConnection1 = HiveAPI.CS\\
+		SccProjectUniqueName2 = HiveAPI.VB\\HiveAPI.VB.vbproj
+		SccLocalPath2 = .
+		SccProjectFilePathRelativizedFromConnection2 = HiveAPI.VB\\
+	EndGlobalSection
+EndGlobal

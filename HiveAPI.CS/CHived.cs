@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.Http;
 using System.Reflection;
+using Cryptography.ECDSA;
 using Newtonsoft.Json.Linq;
 
 namespace HiveAPI.CS
 {
-	class CHived : CHiveAPI
+	public class CHived : CHiveAPI
 	{
 		#region Constants
 		const string DATABASE_API = "database_api.";
@@ -15,6 +17,8 @@ namespace HiveAPI.CS
 		const string BLOCK_API = "block_api.";
 		const string CONDENSER_API = "condenser_api.";
 		const string HIVE_API = "hive.";
+
+		const string CHAINID = "beeab0de00000000000000000000000000000000000000000000000000000000";
 		#endregion
 
 		#region Constructors
@@ -23,7 +27,73 @@ namespace HiveAPI.CS
 		}
 		#endregion
 
-		#region Public Methods
+		#region private Methods
+		private class CTransaction
+		{
+			public UInt16 ref_block_num;
+			public UInt32 ref_block_prefix;
+			public DateTime expiration;
+			public Object[] operations;
+			public Object[] extensions = { };
+			public string[] signatures = { };
+		}
+		private class CtransactionData
+		{
+			public CTransaction tx;
+			public string txid;
+		}
+		private CtransactionData SignTransaction(CTransaction oTransaction, String[] astrPrivateKeys)
+		{
+			CSerializer oSerializer = new CSerializer();
+			byte[] msg = oSerializer.Serialize(oTransaction);
+
+			using (MemoryStream oStream = new MemoryStream())
+			{
+				byte[] oChainID = Hex.HexToBytes(CHAINID);
+				oStream.Write(oChainID, 0, oChainID.Length);
+				oStream.Write(msg, 0, msg.Length);
+				byte[] oDigest = Sha256Manager.GetHash(oStream.ToArray());
+				foreach (string key in astrPrivateKeys)
+				{
+					Array.Resize(ref oTransaction.signatures, oTransaction.signatures.Length + 1);
+					oTransaction.signatures[oTransaction.signatures.Length-1] = Hex.ToString(Secp256K1Manager.SignCompressedCompact(oDigest, CBase58.DecodePrivateWif(key)));
+				}
+			}
+			return new CtransactionData { tx = oTransaction, txid = Hex.ToString(Sha256Manager.GetHash(msg)).Substring(0, 40) };
+		}
+		private CtransactionData CreateTransaction(Object[] aOperations, string[] astrPrivateKeys)
+		{
+
+			JObject oDGP = get_dynamic_global_properties();
+			CTransaction oTransaction = new CTransaction {
+				ref_block_num = Convert.ToUInt16((UInt32)oDGP["head_block_number"] & 0xFFFF),
+				ref_block_prefix = BitConverter.ToUInt32(Hex.HexToBytes(oDGP["head_block_id"].ToString()), 4),
+				expiration = Convert.ToDateTime(oDGP["time"]).AddSeconds(30),
+				operations = aOperations
+			};
+			return SignTransaction(oTransaction, astrPrivateKeys);
+		}
+		#endregion
+
+		#region public Methods
+
+		public string broadcast_transaction(Object[] operations, string[] keys)
+		{
+			CtransactionData oTransaction = CreateTransaction(operations, keys);
+
+			for(int i = 0; i < oTransaction.tx.operations.Length; i++)
+			{
+				object op = oTransaction.tx.operations[i];
+				oTransaction.tx.operations[i] = new Op { name = op.GetType().Name, payload = op };
+			}
+			ArrayList arrParams = new ArrayList();
+			arrParams.Add(oTransaction.tx);
+
+			call_api(CONDENSER_API + MethodBase.GetCurrentMethod().Name, arrParams);
+
+			return oTransaction.txid;
+		}
+
 		public JObject get_info()
 		{
 			return call_api(HIVE_API + MethodBase.GetCurrentMethod().Name);
@@ -263,7 +333,7 @@ namespace HiveAPI.CS
 		//
 		// from - the absolute sequence number, -1 means most recent, limit Is the number of operations before from.
 		// limit - the maximum number of items that can be queried (0 to 1000], must be less than from
-		public JToken get_account_history(string account, UInt64 from , UInt32 limit)
+		public JToken get_account_history(string account, Int64 from , UInt32 limit)
 		{
 			ArrayList arrParams = new ArrayList();
 			arrParams.Add(account);

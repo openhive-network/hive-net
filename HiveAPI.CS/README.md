@@ -2,22 +2,33 @@
 
 Microsoft C#.NET classes to interact with the Hive blockchain.
 
-###Using Microsoft Visual Studio VB.NET classes
+### Option 1 - Using Microsoft Visual Studio VB.NET classes
+
 Create a VB.NET project and add following files:
+  
 ```
+Cbase58.cs
 CHiveAPI.cs
 CHived.cs
 CHiveWallet.cs
+COperations.cs
+CSerializer.cs
 ```
 
-If you don't have Json.NET from Newtonsoft installed, simply add the provided Newtonsoft.Json.dll to you project references
+Add the provided `Newtonsoft.Json.dll` and `Cryptography.ECDSA.dll` to you project dependencies
+
+### Option 2 Using Microsoft Visual Studio VB.NET project
+
+Create a new VB.NET solution and add the existing `HiveAPI.CS.csproj` project
+
 
 That's it ! You're now ready to interact with any Hive node, either local or remote 
 
 ## Remark
-The **CHived** class exposes hived API to retrieve blockchain information
 
-The **CHiveWallet** class exposes cli_wallet API to interact with cli_wallet
+The **CHived** class exposes the hived API to retrieve blockchain information and broadcast transactions
+
+The **CHiveWallet** class exposes the cli_wallet API to interact with cli_wallet
 
 ## IMPORTANT NOTE
 

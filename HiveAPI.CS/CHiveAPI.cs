@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
@@ -8,7 +7,7 @@ using Newtonsoft.Json.Linq;
 
 namespace HiveAPI.CS
 {
-	class CHiveAPI
+	public class CHiveAPI
 	{
 		#region Constants
 		const string STR_RESULT = "result";
@@ -63,54 +62,18 @@ namespace HiveAPI.CS
 				return t.Result;
 			}
 		}
-        private object ProcessResult(Dictionary<string, JObject> oDic)
-        {
-            if (oDic[STR_RESULT] != null)
-            {
-                return oDic[STR_RESULT];
-            }
-            if (oDic[STR_ERROR] != null)
-            {
-                throw new Exception((string)oDic[STR_ERROR]);
-            }
-            throw new Exception(STR_FORMAT);
-        }
-        private object ProcessResult(Dictionary<string, JArray> oDic)
-        {
-            if (oDic[STR_RESULT] != null)
-            {
-                return oDic[STR_RESULT];
-            }
-            if (oDic[STR_ERROR] != null)
-            {
-                throw new Exception((string)oDic[STR_ERROR]);
-            }
-            throw new Exception(STR_FORMAT);
-        }
-        private object ProcessResult(Dictionary<string, JToken> oDic)
-        {
-            if (oDic[STR_RESULT] != null)
-            {
-                return oDic[STR_RESULT];
-            }
-            if (oDic[STR_ERROR] != null)
-            {
-                throw new Exception((string)oDic[STR_ERROR]);
-            }
-            throw new Exception(STR_FORMAT);
-        }
-        private object ProcessResult(Dictionary<string, JValue> oDic)
-        {
-            if (oDic[STR_RESULT] != null)
-            {
-                return oDic[STR_RESULT];
-            }
-            if (oDic[STR_ERROR] != null)
-            {
-                throw new Exception((string)oDic[STR_ERROR]);
-            }
-            throw new Exception(STR_FORMAT);
-        }
+		private object ProcessResult(JObject obj)
+		{
+			if (obj[STR_RESULT] != null)
+			{
+				return obj[STR_RESULT];
+			}
+			if (obj[STR_ERROR] != null)
+			{
+				throw new Exception(obj[STR_ERROR].ToString());
+			}
+			throw new Exception(STR_FORMAT);
+		}
         #endregion
 
         #region protected methods
@@ -124,37 +87,35 @@ namespace HiveAPI.CS
         }
         protected JObject call_api(string strMethod)
         {
-            return (JObject)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JObject>>(SendRequest(strMethod)));
+			return (JObject)ProcessResult(JsonConvert.DeserializeObject<JObject>(SendRequest(strMethod)));
         }
         protected JObject call_api(string strMethod, ArrayList arrParams)
         {
-            return (JObject)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JObject>>(SendRequest(strMethod, arrParams)));
+            return (JObject)ProcessResult(JsonConvert.DeserializeObject<JObject>(SendRequest(strMethod, arrParams)));
         }
-        protected JArray call_api_array(string strMethod, ArrayList arrParams)
+		protected JArray call_api_array(string strMethod)
+		{
+			return (JArray)ProcessResult(JsonConvert.DeserializeObject<JObject>(SendRequest(strMethod)));
+		}
+		protected JArray call_api_array(string strMethod, ArrayList arrParams)
         {
-            return (JArray)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JArray>>(SendRequest(strMethod, arrParams)));
-        }
-        protected JArray call_api_array(string strMethod)
-        {
-            return (JArray)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JArray>>(SendRequest(strMethod)));
+			return (JArray)ProcessResult(JsonConvert.DeserializeObject<JObject>(SendRequest(strMethod, arrParams)));
         }
         protected JValue call_api_value(string strMethod)
         {
-
-            return (JValue)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JValue>>(SendRequest(strMethod)));
+            return (JValue)ProcessResult(JsonConvert.DeserializeObject<JObject> (SendRequest(strMethod)));
         }
         protected JValue call_api_value(string strMethod, ArrayList arrParams)
         {
-            return (JValue)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JValue>>(SendRequest(strMethod, arrParams)));
-
+            return (JValue)ProcessResult(JsonConvert.DeserializeObject<JObject>(SendRequest(strMethod, arrParams)));
         }
         protected JToken call_api_token(string strMethod, ArrayList arrParams)
         {
-            return (JToken)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JToken>>(SendRequest(strMethod, arrParams)));
+            return (JToken)ProcessResult(JsonConvert.DeserializeObject<JObject>(SendRequest(strMethod, arrParams)));
         }
         protected JToken call_api_token(string strMethod)
         {
-            return (JToken)ProcessResult(JsonConvert.DeserializeObject<Dictionary<string, JToken>>(SendRequest(strMethod)));
+            return (JToken)ProcessResult(JsonConvert.DeserializeObject<JObject> (SendRequest(strMethod)));
         }
         #endregion
     }

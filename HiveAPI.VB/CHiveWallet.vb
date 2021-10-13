@@ -714,7 +714,7 @@ Public Class CHiveWallet
 
     ''' Transfers into savings happen immediately, transfers from savings take 72 hours
     '''
-    Public Function transfer_to_savings(from As String, [To] As String, amount As String, memo As String, Optional broadcast As Boolean = False) As JObject
+    Public Function transfer_to_savings(from As String, [To] As String, amount As String, memo As String, Optional broadcast As Boolean = True) As JObject
         Dim arrParams As New ArrayList
         arrParams.Add(from)
         arrParams.Add([To])
@@ -726,7 +726,7 @@ Public Class CHiveWallet
 
     ''' @param request_id - an unique ID assigned by from account, the id Is used to cancel the operation And can be reused after the transfer completes
     '''
-    Public Function transfer_from_savings(from As String, request_id As UInt32, [To] As String, amount As String, memo As String, Optional broadcast As Boolean = False) As JObject
+    Public Function transfer_from_savings(from As String, request_id As UInt32, [To] As String, amount As String, memo As String, Optional broadcast As Boolean = True) As JObject
         Dim arrParams As New ArrayList
         arrParams.Add(from)
         arrParams.Add(request_id)
@@ -740,7 +740,7 @@ Public Class CHiveWallet
     ''' @param request_id the id used in transfer_from_savings
     ''' @param from the account that initiated the transfer
     '''
-    Public Function cancel_transfer_from_savings(from As String, request_id As UInt32, Optional broadcast As Boolean = False) As JObject
+    Public Function cancel_transfer_from_savings(from As String, request_id As UInt32, Optional broadcast As Boolean = True) As JObject
         Dim arrParams As New ArrayList
         arrParams.Add(from)
         arrParams.Add(request_id)
